@@ -1,0 +1,21 @@
+/*
+ * Copyright (c) 2020 Phytec Messtechnik GmbH
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/ {
+    /* Переопределяем алиас, чтобы код Blinky использовал наш светодиод */
+    aliases {
+        led0 = &my_external_led;
+    };
+
+    /* Создаем новый узел в корневом узле leds */
+    leds {
+        compatible = "gpio-leds";
+        my_external_led: led_external {
+            gpios = <&gpiof 10 GPIO_ACTIVE_HIGH>;
+            label = "External User LED";
+        };
+    };
+};
